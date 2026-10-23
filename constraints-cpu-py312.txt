@@ -1,0 +1,15 @@
+# Versions installed successfully in the isolated Python 3.12 release environment.
+# Install with: python -m pip install -c constraints-cpu-py312.txt -e '.[test]'
+# These are CPU evaluation dependencies, not a validated CASL/CUDA environment.
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+cloudpickle==3.1.2
+narwhals==2.27.1
+threadpoolctl==3.7.0
+pytest==9.1.1
+iniconfig==2.3.1
+packaging==26.3
+pluggy==1.7.0
+pygments==2.21.0

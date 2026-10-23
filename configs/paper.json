@@ -1,0 +1,18 @@
+{
+  "method": "Sym3D-AD",
+  "pca": "center then SVD",
+  "symmetry": "per-point minimum over three PCA mirror planes",
+  "smoothing": false,
+  "subsampling": false,
+  "normalization": "training-template class-wide mean and population standard deviation + 1e-6",
+  "alpha_point": 0.7,
+  "alpha_object": 0.8,
+  "object_topk_rate": 0.02,
+  "casl_voxel_size": 0.03,
+  "casl_epochs": 201,
+  "casl_batch_size": 16,
+  "casl_upstream_commit": "c26b898fcb4310550613bcec40d16f294379c77f",
+  "legacy_point_scope": {"asn": "all", "r3d": "anomalous"},
+  "camera_ready_targets_asn": {"P-AUROC": 0.933, "O-AUROC": 0.918},
+  "note": "Describes the camera-ready protocol. CLI records actual options in every output; this file is descriptive."
+}

@@ -1,0 +1,2 @@
+# Preserve whitespace in the upstream lines represented by patch files.
+patches/*.patch -whitespace

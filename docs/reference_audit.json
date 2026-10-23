@@ -1,0 +1,208 @@
+{
+  "verification": "Reaggregated stored per-category JSON only; no model inference or GT reread.",
+  "sources": {
+    "asn_test_stats": {
+      "class_count": 40,
+      "summary": {
+        "alpha=0,rate=0.02": {
+          "P-AUROC": 0.7279694621268976,
+          "O-AUROC": 0.7610125893207986
+        },
+        "alpha=0.1,rate=0.02": {
+          "P-AUROC": 0.8192829770665575,
+          "O-AUROC": 0.7787233280692949
+        },
+        "alpha=0.2,rate=0.02": {
+          "P-AUROC": 0.874074847487144,
+          "O-AUROC": 0.7988306407075
+        },
+        "alpha=0.3,rate=0.02": {
+          "P-AUROC": 0.9034501765426268,
+          "O-AUROC": 0.8293301954793659
+        },
+        "alpha=0.4,rate=0.02": {
+          "P-AUROC": 0.9191096875025121,
+          "O-AUROC": 0.8580989201016376
+        },
+        "alpha=0.5,rate=0.02": {
+          "P-AUROC": 0.9275733006957573,
+          "O-AUROC": 0.8825790873621251
+        },
+        "alpha=0.6,rate=0.02": {
+          "P-AUROC": 0.9315804863958862,
+          "O-AUROC": 0.8996147599592966
+        },
+        "alpha=0.7,rate=0.02": {
+          "P-AUROC": 0.9325488223486473,
+          "O-AUROC": 0.9112457814083958
+        },
+        "alpha=0.8,rate=0.02": {
+          "P-AUROC": 0.9312501352116481,
+          "O-AUROC": 0.9181000950168571
+        },
+        "alpha=0.9,rate=0.02": {
+          "P-AUROC": 0.9275225986240336,
+          "O-AUROC": 0.9174407493673797
+        },
+        "alpha=1,rate=0.02": {
+          "P-AUROC": 0.9193811609019791,
+          "O-AUROC": 0.9107615905155951
+        }
+      },
+      "loco": {
+        "P-AUROC": {
+          "loco": 0.9325488223486473,
+          "global": 0.9325488223486473,
+          "global_selected": "alpha=0.7,rate=0.02",
+          "selection_counts": {
+            "alpha=0.7,rate=0.02": 40
+          }
+        },
+        "O-AUROC": {
+          "loco": 0.9162078644404158,
+          "global": 0.9181000950168571,
+          "global_selected": "alpha=0.8,rate=0.02",
+          "selection_counts": {
+            "alpha=0.8,rate=0.02": 38,
+            "alpha=0.9,rate=0.02": 2
+          }
+        }
+      }
+    },
+    "asn_train_stats": {
+      "class_count": 40,
+      "summary": {
+        "alpha=0,rate=0.02": {
+          "P-AUROC": 0.7279694621265599,
+          "O-AUROC": 0.7610125893207986
+        },
+        "alpha=0.1,rate=0.02": {
+          "P-AUROC": 0.8393118261882894,
+          "O-AUROC": 0.7878355635327889
+        },
+        "alpha=0.2,rate=0.02": {
+          "P-AUROC": 0.8867023195011046,
+          "O-AUROC": 0.8214594816944645
+        },
+        "alpha=0.3,rate=0.02": {
+          "P-AUROC": 0.910161324461679,
+          "O-AUROC": 0.862720175149666
+        },
+        "alpha=0.4,rate=0.02": {
+          "P-AUROC": 0.9227108063493648,
+          "O-AUROC": 0.8798639431115118
+        },
+        "alpha=0.5,rate=0.02": {
+          "P-AUROC": 0.9291766104260425,
+          "O-AUROC": 0.8969104818342519
+        },
+        "alpha=0.6,rate=0.02": {
+          "P-AUROC": 0.9319000241068751,
+          "O-AUROC": 0.9096496761089152
+        },
+        "alpha=0.7,rate=0.02": {
+          "P-AUROC": 0.9322119562614333,
+          "O-AUROC": 0.9171994227856641
+        },
+        "alpha=0.8,rate=0.02": {
+          "P-AUROC": 0.9306074555732359,
+          "O-AUROC": 0.9198597355955765
+        },
+        "alpha=0.9,rate=0.02": {
+          "P-AUROC": 0.9269012274469572,
+          "O-AUROC": 0.9172998921738911
+        },
+        "alpha=1,rate=0.02": {
+          "P-AUROC": 0.9193811610470748,
+          "O-AUROC": 0.9107615905155951
+        }
+      },
+      "loco": {
+        "P-AUROC": {
+          "loco": 0.9322119562614333,
+          "global": 0.9322119562614333,
+          "global_selected": "alpha=0.7,rate=0.02",
+          "selection_counts": {
+            "alpha=0.7,rate=0.02": 40
+          }
+        },
+        "O-AUROC": {
+          "loco": 0.9198597355955765,
+          "global": 0.9198597355955765,
+          "global_selected": "alpha=0.8,rate=0.02",
+          "selection_counts": {
+            "alpha=0.8,rate=0.02": 40
+          }
+        }
+      }
+    },
+    "r3d_test_stats": {
+      "class_count": 12,
+      "summary": {
+        "alpha=0,rate=0.02": {
+          "P-AUROC": 0.5416517743376726,
+          "O-AUROC": 0.5345622863247863
+        },
+        "alpha=0.1,rate=0.02": {
+          "P-AUROC": 0.6497240308239415,
+          "O-AUROC": 0.541324044396961
+        },
+        "alpha=0.2,rate=0.02": {
+          "P-AUROC": 0.7165176971200431,
+          "O-AUROC": 0.5556170287274455
+        },
+        "alpha=0.3,rate=0.02": {
+          "P-AUROC": 0.764329812532765,
+          "O-AUROC": 0.5832635268281102
+        },
+        "alpha=0.4,rate=0.02": {
+          "P-AUROC": 0.7992841338668636,
+          "O-AUROC": 0.6412655151946819
+        },
+        "alpha=0.5,rate=0.02": {
+          "P-AUROC": 0.8243820916184501,
+          "O-AUROC": 0.694078608736942
+        },
+        "alpha=0.6,rate=0.02": {
+          "P-AUROC": 0.8417082094364647,
+          "O-AUROC": 0.7403429724596391
+        },
+        "alpha=0.7,rate=0.02": {
+          "P-AUROC": 0.8528628800260701,
+          "O-AUROC": 0.7846233440170941
+        },
+        "alpha=0.8,rate=0.02": {
+          "P-AUROC": 0.859084049830141,
+          "O-AUROC": 0.8064540954415954
+        },
+        "alpha=0.9,rate=0.02": {
+          "P-AUROC": 0.8611415919547946,
+          "O-AUROC": 0.8167489197530865
+        },
+        "alpha=1,rate=0.02": {
+          "P-AUROC": 0.8594637571912543,
+          "O-AUROC": 0.8211640254036087
+        }
+      },
+      "loco": {
+        "P-AUROC": {
+          "loco": 0.8588733574619017,
+          "global": 0.8611415919547946,
+          "global_selected": "alpha=0.9,rate=0.02",
+          "selection_counts": {
+            "alpha=0.9,rate=0.02": 11,
+            "alpha=1,rate=0.02": 1
+          }
+        },
+        "O-AUROC": {
+          "loco": 0.8211640254036087,
+          "global": 0.8211640254036087,
+          "global_selected": "alpha=1,rate=0.02",
+          "selection_counts": {
+            "alpha=1,rate=0.02": 12
+          }
+        }
+      }
+    }
+  }
+}

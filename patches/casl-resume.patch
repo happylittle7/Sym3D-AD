@@ -1,0 +1,38 @@
+diff --git a/casl_ft/train.py b/casl_ft/train.py
+index 99f80d4..5a5a5d0 100644
+--- a/casl_ft/train.py
++++ b/casl_ft/train.py
+@@ -174,7 +174,7 @@ def SingleCard_training(cfgs):
+     # #train
+     if cfg.checkpoint_name == '':
+         cfg.pretrain = ''           # Automatically identify breakpoints
+-        start_epoch, pretrain_file = log.checkpoint_restore(model, None, cfg.logpath, pretrain_file=cfg.pretrain)
++        start_epoch, pretrain_file = log.checkpoint_restore(model, optimizer, cfg.logpath, pretrain_file=cfg.pretrain)
+         logger.info('Restore from {}'.format(pretrain_file) if len(pretrain_file) > 0
+                     else 'Start from epoch {}'.format(start_epoch))
+     else:
+@@ -183,9 +183,22 @@ def SingleCard_training(cfgs):
+         start_epoch = 0
+         logger.info('Load from {}'.format(pretrain_file) if len(pretrain_file) > 0
+                     else 'Start from epoch {}'.format(start_epoch))
+-        
+-    
++
++
++    # On resume, re-evaluate the existing checkpoint_best.pth (if any) to
++    # recover its true score, instead of resetting to 0. Otherwise the next
++    # post-resume eval (often degraded right after a resume) would clobber a
++    # genuinely better historical checkpoint just for being > 0.
+     point_auc_roc_best = 0
++    best_ckpt_file = os.path.join(cfg.logpath, 'checkpoint_best.pth')
++    if start_epoch > 0 and os.path.isfile(best_ckpt_file):
++        resumed_state = {k: v.clone() for k, v in model.state_dict().items()}
++        best_checkpoint = torch.load(best_ckpt_file, map_location=None)
++        model.load_state_dict(best_checkpoint['model'], strict=False)
++        point_auc_roc_best = eval_epoch(cfg, tag, gt_mask_path, dataset.test_data_loader, model, eval_fn, optimizer, 0)
++        model.load_state_dict(resumed_state)
++        logger.info('Existing checkpoint_best.pth object AUC-ROC = {}'.format(point_auc_roc_best))
++
+     for epoch in range(start_epoch, cfg.epochs):
+         train_epoch(dataset.train_data_loader, model, model_fn, optimizer, epoch, max_batch_iter)
+         point_auc_roc_best = eval_epoch(cfg, tag, gt_mask_path, dataset.test_data_loader, model, eval_fn, optimizer, point_auc_roc_best)
