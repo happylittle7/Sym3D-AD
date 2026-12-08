@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Reflect for Free: Symmetry for Training-Free Point Cloud 3D Anomaly Detection. ACCV 2026 research project, paper, implementation, and experimental results.">
+  <meta property="og:title" content="Reflect for Free · ACCV 2026">
+  <meta property="og:description" content="A PCA-based mirror-distance prior for point cloud anomaly detection.">
+  <title>Reflect for Free · Sym3D-AD · ACCV 2026</title>
+  <meta name="citation_title" content="Reflect for Free: Symmetry for Training-Free Point Cloud 3D Anomaly Detection">
+  <meta name="citation_author" content="Wu, Jun-Ting">
+  <meta name="citation_author" content="Lo, Yuan-Chiun">
+  <meta name="citation_author" content="Chen, Chao-Yu">
+  <meta name="citation_author" content="Chen, Kuan-Hung">
+  <meta name="citation_author" content="Chang, Ming-Ching">
+  <meta name="citation_author" content="Wu, Jhih-Ciang">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Proceedings of the Asian Conference on Computer Vision">
+  <meta name="citation_firstpage" content="3999">
+  <meta name="citation_lastpage" content="4014">
+  <meta name="citation_pdf_url" content="https://openaccess.thecvf.com/content/ACCV2026/papers/Wu_Reflect_for_Free_Symmetry_for_Training-Free_Point_Cloud_3D_Anomaly_ACCV_2026_paper.pdf">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/cloud.js" defer></script>
+  <script src="assets/results.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <div class="nav-wrap">
+    <a class="brand" href="#main">Sym3D-AD</a>
+    <nav aria-label="Main navigation">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#resources">Citation</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="masthead wrap" aria-labelledby="hero-title">
+    <p class="venue">ACCV 2026</p>
+    <h1 id="hero-title">Reflect for Free:<span>Symmetry for Training-Free<br class="title-break"> Point Cloud 3D Anomaly Detection</span></h1>
+    <div class="authors">
+      <p>Jun-Ting Wu<sup>1</sup><span> · </span>Yuan-Chiun Lo<sup>1</sup><span> · </span>Chao-Yu Chen<sup>1</sup><span> · </span>Kuan-Hung Chen<sup>1</sup><span> · </span>Ming-Ching Chang<sup>2</sup><span> · </span>Jhih-Ciang Wu<sup>1,*</sup></p>
+      <p class="affiliations"><span class="affiliation"><img class="affiliation-logo" src="assets/ntnu-emblem.png" width="592" height="592" alt="" aria-hidden="true" decoding="async"><span><sup>1</sup> National Taiwan Normal University</span></span><span class="affiliation"><img class="affiliation-logo" src="assets/ualbany-minerva.png" width="199" height="221" alt="" aria-hidden="true" decoding="async"><span><sup>2</sup> University at Albany, SUNY</span></span></p>
+      <a class="corresponding" href="mailto:jcwu@csie.ntnu.edu.tw">* Corresponding author</a>
+    </div>
+    <div class="paper-links">
+      <a href="https://openaccess.thecvf.com/content/ACCV2026/papers/Wu_Reflect_for_Free_Symmetry_for_Training-Free_Point_Cloud_3D_Anomaly_ACCV_2026_paper.pdf" target="_blank" rel="noopener">Paper PDF</a>
+      <a href="https://openaccess.thecvf.com/content/ACCV2026/supplemental/Wu_Reflect_for_Free_ACCV_2026_supplemental.pdf" target="_blank" rel="noopener">Supplement</a>
+      <a href="https://github.com/happylittle7/Sym3D-AD" target="_blank" rel="noopener">Code</a>
+      <a href="#resources">BibTeX</a>
+    </div>
+    <figure class="teaser">
+      <div class="teaser-heading"><span class="teaser-sample">Anomaly-ShapeNet · vase5</span><span>Dashed boxes mark the same annotated region in all three panels.</span></div>
+      <div class="teaser-grid">
+        <figure class="teaser-panel">
+          <figcaption><strong>CASL</strong><span>Learned baseline</span></figcaption>
+          <button class="teaser-image" type="button" data-zoom="assets/vase5-casl.png" data-caption="vase5 · CASL anomaly scores." aria-label="Enlarge vase5 casl">
+            <img src="assets/vase5-casl.png" width="504" height="543" loading="eager" decoding="async" alt="vase5 CASL anomaly scores.">
+            <span class="teaser-region" aria-hidden="true"></span>
+          </button>
+          <svg class="teaser-detail" viewBox="136.08 190.05 231.84 228.06" role="img" aria-label="Enlarged view of the same defect region in the vase5 casl map">
+            <image href="assets/vase5-casl.png" width="504" height="543"/>
+          </svg>
+        </figure>
+        <figure class="teaser-panel teaser-fusion">
+          <figcaption><strong>Sym3D-AD</strong><span>CASL + symmetry</span></figcaption>
+          <button class="teaser-image" type="button" data-zoom="assets/vase5-fusion.png" data-caption="vase5 · Fused anomaly scores." aria-label="Enlarge vase5 fusion">
+            <img src="assets/vase5-fusion.png" width="504" height="543" loading="eager" decoding="async" alt="vase5 fused anomaly scores.">
+            <span class="teaser-region" aria-hidden="true"></span>
+          </button>
+          <svg class="teaser-detail" viewBox="136.08 190.05 231.84 228.06" role="img" aria-label="Enlarged view of the same defect region in the vase5 fusion map">
+            <image href="assets/vase5-fusion.png" width="504" height="543"/>
+          </svg>
+        </figure>
+        <figure class="teaser-panel">
+          <figcaption><strong>Ground truth</strong><span>Annotated defect</span></figcaption>
+          <button class="teaser-image" type="button" data-zoom="assets/vase5-gt.png" data-caption="vase5 · Ground-truth defect labels." aria-label="Enlarge vase5 gt">
+            <img src="assets/vase5-gt.png" width="1003" height="1079" loading="eager" decoding="async" alt="vase5 ground-truth defect labels.">
+            <span class="teaser-region" aria-hidden="true"></span>
+          </button>
+          <svg class="teaser-detail" viewBox="270.81 377.65 461.38 453.18" role="img" aria-label="Enlarged view of the same defect region in the vase5 gt map">
+            <image href="assets/vase5-gt.png" width="1003" height="1079"/>
+          </svg>
+        </figure>
+      </div>
+      <p class="teaser-detail-label">Same region, enlarged</p>
+      <figcaption>In this vase5 example, CASL responds strongly near the opening. Adding the symmetry score also brings out the annotated defect on the body, visible in the enlarged region.</figcaption>
+    </figure>
+  </section>
+
+  <section id="abstract" class="section abstract-section wrap">
+    <h2>Abstract</h2>
+    <p>Many objects exhibit approximate bilateral symmetry, which can be disrupted by localized defects such as surface bulges or concavities. We use this observation as a training-free geometric prior for 3D point cloud anomaly detection. Given a test object, we align it to its principal axes and compute a mirror-distance score for each surface point: the nearest-neighbor distance from its reflected position back to the original surface, minimized over three candidate mirror planes. This parameter-free, class-agnostic score captures global shape evidence complementary to a learned detector’s local geometry. Sym3D-AD combines the two through class-wide normalization and a weighted sum. On Anomaly-ShapeNet, it achieves 0.933 P-AUROC and 0.918 O-AUROC with zero additional trainable parameters.</p>
+  </section>
+
+  <section id="idea" class="section wrap">
+    <h2>Symmetry as a geometric prior</h2>
+    <div class="idea-layout">
+      <figure class="paper-figure intuition-figure">
+        <button class="figure-zoom" data-zoom="assets/intuition.png" data-caption="Comparison of shape descriptors, point offsets, and symmetry violation." aria-label="Enlarge the geometric intuition figure"><img src="assets/intuition.png" width="1392" height="716" loading="eager" decoding="async" alt="Comparison of shape descriptors, offset prediction, and symmetry violation."></button>
+        <figcaption>Comparison with descriptor-based and offset-based approaches. Our score measures consistency under reflection.</figcaption>
+      </figure>
+      <div class="idea-text">
+        <p>For an approximately symmetric object, a surface point usually has a corresponding point on the other side. A local bulge or dent can disrupt this correspondence.</p>
+        <p>We reflect each point and measure its nearest-neighbor distance to the original surface. This gives a per-point score directly from the input coordinates, without training a model.</p>
+        <p>Symmetry describes global shape structure, while CASL learns local surface features. Sym3D-AD tests whether combining these two scores improves anomaly detection.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="section wrap">
+    <h2>Method</h2>
+    <p class="section-lead">Sym3D-AD combines a PCA-based symmetry score with per-point anomaly scores from CASL. Both branches process the same test point cloud.</p>
+    <figure class="paper-figure framework-figure">
+      <button class="figure-zoom" data-zoom="assets/framework.png" data-caption="Sym3D-AD framework." aria-label="Enlarge the Sym3D-AD framework"><img src="assets/framework.png" width="1392" height="792" loading="eager" decoding="async" alt="Input cloud enters a learned U-Net and a symmetry branch. PCA framing and mirror testing produce scores that are normalized and fused with CASL."></button>
+      <figcaption>Sym3D-AD framework. The symmetry branch constructs the PCA frame and measures mirror distances; the two branches are normalized and combined by a weighted sum.</figcaption>
+    </figure>
+    <div class="method-steps">
+      <article><h3>PCA alignment</h3><p>Center the point cloud and use its principal axes to define three candidate reflection planes.</p></article>
+      <article><h3>Mirror-distance score</h3><p>Find the nearest neighbor of each reflected point in the original cloud. Take the minimum distance over the three planes independently for each point.</p></article>
+      <article><h3>Score fusion</h3><p>Normalize both branches using class-wide normal training-template statistics, then take a weighted sum. Average the top 2% of point scores for object-level detection.</p></article>
+    </div>
+    <div class="demo-layout" id="interactive-example">
+      <div class="demo-text">
+        <h3>Interactive example</h3>
+        <p>Compare the mirror-distance score with the annotated defect from the same viewpoint. Drag either view to rotate both. The example is computed from actual dataset coordinates.</p>
+      </div>
+      <div class="demo-controls">
+        <label class="demo-sample"><span>Sample</span><span class="select-wrap"><select id="demo-sample"><option value="bottle0_bulge4">bottle0_bulge4</option><option value="vase7_bulge0">vase7_bulge0</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></span></label>
+        <label class="demo-check emphasis-control"><input id="emphasize-scores" type="checkbox" checked><span>Emphasize high scores</span></label>
+        <label class="highlight-control"><span>High-score range</span><input id="highlight-range" type="range" min="1" max="10" step="1" value="5"><output id="highlight-output" for="highlight-range">Top 5%</output></label>
+        <label class="demo-check plane-control"><input id="show-plane" type="checkbox"><span>Mirror plane</span></label>
+        <button class="text-button" id="reset-view" type="button">Reset view</button>
+      </div>
+      <div class="paired-viewers">
+        <div class="viewer" id="viewer">
+          <div class="viewer-top"><span id="score-view-title">Symmetry score</span><div class="segmented viewer-modes" role="group" aria-label="Point cloud display"><button type="button" data-mode="symmetry" class="active" aria-pressed="true">Scores</button><button type="button" data-mode="geometry" aria-pressed="false">Geometry</button></div></div>
+          <canvas id="point-cloud" tabindex="0" role="img" aria-label="Interactive symmetry scores. Drag or use arrow keys to rotate both views."></canvas>
+          <div class="viewer-annotation" hidden><span class="annotation-line"></span><span>PCA mirror plane</span></div>
+          <div class="viewer-bottom"><span>Drag to rotate</span><div class="color-legend"><span>Low</span><span class="gradient"></span><span>High</span></div></div>
+        </div>
+        <div class="viewer" id="reference-viewer">
+          <div class="viewer-top"><span>Ground truth</span><span class="reference-label">Annotation reference</span></div>
+          <canvas id="ground-truth-cloud" tabindex="0" role="img" aria-label="Ground-truth defect in the same camera view. Drag or use arrow keys to rotate both views."></canvas>
+          <div class="viewer-annotation" hidden><span class="annotation-line"></span><span>PCA mirror plane</span></div>
+          <div class="viewer-bottom"><span>Linked camera</span><span class="gt-key"><i aria-hidden="true"></i><span>Annotated defect</span></span></div>
+        </div>
+      </div>
+      <div class="demo-caption"><p>Highlighting changes color and point size only. The selected percentile is a display setting, not a defect classification threshold. The score view does not use the annotation labels.</p><button id="rotate" class="rotation-button" type="button" aria-label="Resume rotation" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 8 6-8 6V4Z"/></svg><span>Auto-rotate</span></button></div>
+      <p id="demo-source" class="demo-source"></p>
+    </div>
+  </section>
+
+  <section id="results" class="section results-section wrap">
+    <h2>Experimental results</h2>
+    <p class="section-lead">Select a dataset and category to inspect the reported P-AUROC and O-AUROC. Higher is better.</p>
+    <div class="results-controls">
+      <div class="segmented dataset-tabs" role="group" aria-label="Benchmark"><button data-dataset="asn" class="active" type="button" aria-pressed="true">Anomaly-ShapeNet</button><button data-dataset="real" type="button" aria-pressed="false">Real3D-AD</button></div>
+      <label class="category-control"><span>Category</span><span class="select-wrap"><select id="category" aria-label="Result category"></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></span></label>
+    </div>
+    <p id="dataset-context" class="dataset-context" aria-live="polite"></p>
+    <section class="result-group training-free-results" aria-labelledby="training-free-title">
+      <h3 id="training-free-title">Training-free geometric scores</h3>
+      <p class="result-group-description">Comparison of our symmetry score with the curvature prior used in CASL. Both scores are computed from geometry without a trained backbone.</p>
+      <div class="table-scroll"><table class="result-table training-free-table"><caption class="sr-only">Training-free geometric scores</caption><thead><tr><th scope="col">Method</th><th scope="col">P-AUROC<small>Point localization</small></th><th scope="col">O-AUROC<small>Object detection</small></th></tr></thead><tbody id="training-free-body"></tbody><tfoot><tr class="result-difference"><th scope="row">Δ AUROC vs. CASL (curvature-only)</th><td id="symmetry-delta-p"></td><td id="symmetry-delta-o"></td></tr></tfoot></table></div>
+      <p class="result-note">Differences are absolute AUROC differences: Sym3D-AD (symm-only) minus CASL (curvature-only).</p>
+    </section>
+    <section class="result-group" aria-labelledby="full-methods-title">
+      <h3 id="full-methods-title">Full methods and baselines</h3>
+      <div class="table-scroll"><table class="result-table"><caption class="sr-only">AUROC results</caption><thead><tr><th scope="col">Method</th><th scope="col">P-AUROC<small>Point localization</small></th><th scope="col">O-AUROC<small>Object detection</small></th></tr></thead><tbody id="result-body"></tbody></table></div>
+      <div class="results-footer"><button class="text-button" id="all-methods" type="button" aria-expanded="false">Show other comparison methods</button></div>
+    </section>
+    <p class="result-note">Paper Tables 1–4. “—” = not reported.</p>
+    <p class="result-note">Fusion uses α = 0.7 for P-AUROC and α = 0.8 for O-AUROC, with top-2% object-score aggregation. The two metrics correspond to different reported operating points.</p>
+
+  </section>
+
+  <section id="qualitative" class="section qualitative-section wrap">
+    <h2>Qualitative comparison</h2>
+    <p class="section-lead">Per-point anomaly scores. Red points in the ground truth indicate the annotated defect. Click any image to inspect it at a larger size.</p>
+    <div class="gallery-controls"><div class="segmented sample-tabs" role="group" aria-label="Qualitative sample"><button type="button" data-sample="vase7" aria-pressed="false">vase7</button><button type="button" data-sample="bowl3" aria-pressed="false">bowl3</button><button type="button" data-sample="bottle0" aria-pressed="false">bottle0</button><button type="button" data-sample="vase5" class="active" aria-pressed="true">vase5</button></div><span class="case-label" id="case-label"></span></div>
+    <div class="comparison-grid" id="comparison-grid"></div>
+    <div class="gallery-caption"><p id="sample-caption" aria-live="polite"></p><div class="score-key"><span>Anomaly score</span><span class="paper-gradient"></span><span>Low · High</span></div></div>
+    <button class="text-button" type="button" data-zoom="assets/qualitative.png" data-caption="Per-point anomaly scores for vase7, bowl3, bottle0, and vase5.">View all examples together</button>
+  </section>
+
+  <section id="resources" class="section resources-section wrap">
+    <h2>Paper, code, and citation</h2>
+    <p class="publication-details">Proceedings of the Asian Conference on Computer Vision (ACCV), December 2026, pp. 3999–4014.</p>
+    <p class="resource-links"><a href="https://openaccess.thecvf.com/content/ACCV2026/html/Wu_Reflect_for_Free_Symmetry_for_Training-Free_Point_Cloud_3D_Anomaly_ACCV_2026_paper.html" target="_blank" rel="noopener">CVF Open Access</a><a href="https://openaccess.thecvf.com/content/ACCV2026/papers/Wu_Reflect_for_Free_Symmetry_for_Training-Free_Point_Cloud_3D_Anomaly_ACCV_2026_paper.pdf" target="_blank" rel="noopener">Paper PDF</a><a href="https://openaccess.thecvf.com/content/ACCV2026/supplemental/Wu_Reflect_for_Free_ACCV_2026_supplemental.pdf" target="_blank" rel="noopener">Supplement</a><a href="https://github.com/happylittle7/Sym3D-AD" target="_blank" rel="noopener">GitHub</a></p>
+    <div class="citation"><div class="citation-header"><span>BibTeX</span><button type="button" id="copy-citation">Copy BibTeX</button></div><pre id="bibtex">@InProceedings{Wu_2026_ACCV,
+    author    = {Wu, Jun-Ting and Lo, Yuan-Chiun and Chen, Chao-Yu and Chen, Kuan-Hung and Chang, Ming-Ching and Wu, Jhih-Ciang},
+    title     = {Reflect for Free: Symmetry for Training-Free Point Cloud 3D Anomaly Detection},
+    booktitle = {Proceedings of the Asian Conference on Computer Vision (ACCV)},
+    month     = {December},
+    year      = {2026},
+    pages     = {3999-4014}
+}</pre><span id="copy-status" class="sr-only" role="status"></span></div>
+    <p class="funding">Supported by NSTC, Taiwan, under grant 115-2221-E-003-016.</p>
+  </section>
+</main>
+<footer class="footer wrap"><p>Reflect for Free: Symmetry for Training-Free Point Cloud 3D Anomaly Detection <span class="footer-venue">· ACCV 2026</span></p></footer>
+<dialog id="figure-dialog" aria-label="Enlarged paper figure"><button class="dialog-close" type="button" aria-label="Close enlarged figure">×</button><img id="dialog-image" src="assets/framework.png" alt=""><p id="dialog-caption"></p></dialog>
+</body>
+</html>
