@@ -168,12 +168,10 @@ p { font-size: 16px; }
 .paper-gradient { width: 75px; height: 5px; background: linear-gradient(90deg, #180e42, #9a1854, #ef6c4b, #f8f18c); }
 .qualitative-section > .text-button { margin-top: 16px; }
 .resources-section { padding-bottom: 48px; }
-.resource-links { display: flex; flex-wrap: wrap; gap: 25px; margin-bottom: 20px; font-size: 14px; }
 .citation { min-width: 0; background: var(--soft); border: 1px solid var(--line); }
 .citation-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px 0; font-size: 13px; color: var(--muted); }
 .citation-header button { border: 0; background: none; font-size: 13px; padding: 3px; color: var(--link); }
 .citation pre { margin: 0; padding: 14px 18px 20px; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.8 Consolas, "SFMono-Regular", monospace; }
-.funding { margin-top: 24px; font-size: 13px; color: var(--muted); }
 .footer { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: 28px; text-align: center; font-size: 13px; color: var(--muted); }
 .footer p { font-size: inherit; text-wrap: balance; }
 .footer-venue { white-space: nowrap; }
@@ -296,7 +294,7 @@ dialog p { color: var(--muted); text-align: center; font-size: 14px; margin-top:
   .resources-section { padding-bottom: 32px; }
   .citation pre { font-size: 11px; padding: 12px 14px 17px; }
   .citation-header { padding-inline: 14px; }
-  .funding, .footer { font-size: 12px; }
+  .footer { font-size: 12px; }
   .footer { padding-top: 17px; }
   dialog { padding: 40px 12px 18px; }
   dialog p { font-size: 12px; }
@@ -305,7 +303,6 @@ dialog p { color: var(--muted); text-align: center; font-size: 14px; margin-top:
   html { scroll-behavior: auto; }
 }
 
-.publication-details { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
 
 .result-group { margin-top: 24px; }
 .result-group + .result-group { margin-top: 34px; }
