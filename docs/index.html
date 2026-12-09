@@ -186,7 +186,7 @@
     <div class="gallery-controls"><div class="segmented sample-tabs" role="group" aria-label="Qualitative sample"><button type="button" data-sample="vase7" aria-pressed="false">vase7</button><button type="button" data-sample="bowl3" aria-pressed="false">bowl3</button><button type="button" data-sample="bottle0" aria-pressed="false">bottle0</button><button type="button" data-sample="vase5" class="active" aria-pressed="true">vase5</button></div><span class="case-label" id="case-label"></span></div>
     <div class="comparison-grid" id="comparison-grid"></div>
     <div class="gallery-caption"><p id="sample-caption" aria-live="polite"></p><div class="score-key"><span>Anomaly score</span><span class="paper-gradient"></span><span>Low · High</span></div></div>
-    <button class="text-button" type="button" data-zoom="assets/qualitative.png" data-caption="Per-point anomaly scores for vase7, bowl3, bottle0, and vase5.">View all examples together</button>
+    <button class="text-button" type="button" data-zoom="assets/qualitative.webp" data-zoom-fallback="assets/qualitative.png" data-caption="Per-point anomaly scores for vase7, bowl3, bottle0, and vase5.">View all examples together</button>
   </section>
 
   <section id="resources" class="section resources-section wrap">
@@ -203,6 +203,6 @@
   </section>
 </main>
 <footer class="footer wrap"><p>Reflect for Free: Symmetry for Training-Free Point Cloud 3D Anomaly Detection <span class="footer-venue">· ACCV 2026</span></p></footer>
-<dialog id="figure-dialog" aria-label="Enlarged paper figure"><button class="dialog-close" type="button" aria-label="Close enlarged figure">×</button><img id="dialog-image" src="assets/framework.png" alt=""><p id="dialog-caption"></p></dialog>
+<dialog id="figure-dialog" aria-label="Enlarged paper figure"><button class="dialog-close" type="button" aria-label="Close enlarged figure">×</button><img id="dialog-image" alt="" hidden><p id="dialog-status" role="status" hidden></p><p id="dialog-caption"></p></dialog>
 </body>
 </html>

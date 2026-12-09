@@ -109,19 +109,68 @@
     document.getElementById('sample-caption').textContent=rescue?'CASL’s response is diffuse in this sample. The symmetry score localizes the structural irregularity, and fusion recovers the annotated defect. Colors represent relative scores, not probabilities.':'Both CASL and symmetry respond to the annotated defect in this sample. Fusion reinforces their overlapping response. Colors represent relative scores, not probabilities.';
   }
   document.querySelectorAll('[data-sample]').forEach(btn=>btn.addEventListener('click',()=>{sample=btn.dataset.sample;document.querySelectorAll('[data-sample]').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});renderGallery();}));
-  const dialog=document.getElementById('figure-dialog');let dialogOpener=null;
-  document.addEventListener('click',event=>{
+  const dialog=document.getElementById('figure-dialog');
+  const dialogStatus=document.getElementById('dialog-status');
+  let dialogImage=document.getElementById('dialog-image'), dialogOpener=null, dialogRequest=0;
+  const zoomImages=new Map();
+  function prepareZoomImage(src, priority='low') {
+    const cached=zoomImages.get(src);
+    if(cached){
+      if(priority==='high')cached.image.fetchPriority='high';
+      return cached.ready;
+    }
+    const image=new Image();image.decoding='async';image.fetchPriority=priority;
+    const ready=new Promise((resolve,reject)=>{
+      image.onload=resolve;
+      image.onerror=()=>reject(new Error('Image could not be loaded.'));
+      image.src=src;
+    }).then(()=>image.decode?.()).then(()=>image);
+    const entry={image,ready};zoomImages.set(src,entry);
+    ready.catch(()=>{if(zoomImages.get(src)===entry)zoomImages.delete(src);});
+    return ready;
+  }
+  async function loadZoomImage(button, priority='low') {
+    try {return await prepareZoomImage(button.dataset.zoom,priority);}
+    catch(error){
+      if(button.dataset.zoomFallback)return prepareZoomImage(button.dataset.zoomFallback,priority);
+      throw error;
+    }
+  }
+  function preloadZoom(button) {loadZoomImage(button).catch(()=>{});}
+  for(const eventName of ['pointerover','focusin'])document.addEventListener(eventName,event=>{
+    const button=event.target.closest('[data-zoom]');
+    if(button)preloadZoom(button);
+  });
+  document.addEventListener('click',async event=>{
     const button=event.target.closest('[data-zoom]');
     if(!button)return;
+    const request=++dialogRequest, caption=button.dataset.caption;
     dialogOpener=button;
-    document.getElementById('dialog-image').src=button.dataset.zoom;
-    document.getElementById('dialog-image').alt=button.dataset.caption;
-    document.getElementById('dialog-caption').textContent=button.dataset.caption;
-    dialog.showModal();
+    dialogImage.hidden=true;
+    dialogStatus.textContent='Loading image…';dialogStatus.hidden=false;
+    document.getElementById('dialog-caption').textContent=caption;
+    dialog.setAttribute('aria-busy','true');
+    if(!dialog.open)dialog.showModal();
+    try {
+      const image=await loadZoomImage(button,'high');
+      if(request!==dialogRequest||!dialog.open)return;
+      image.id='dialog-image';image.alt=caption;image.hidden=false;
+      if(image!==dialogImage)dialogImage.replaceWith(image);
+      dialogImage=image;dialogStatus.hidden=true;
+    } catch {
+      if(request!==dialogRequest||!dialog.open)return;
+      dialogStatus.textContent='Could not load this image. Close and try again.';
+    } finally {
+      if(request===dialogRequest)dialog.removeAttribute('aria-busy');
+    }
   });
   dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-  dialog.addEventListener('close',()=>dialogOpener?.focus());
+  dialog.addEventListener('close',()=>{
+    if(dialog.open)return;
+    dialogRequest++;dialogImage.hidden=true;dialogStatus.hidden=true;
+    dialog.removeAttribute('aria-busy');dialogOpener?.focus();
+  });
   document.getElementById('copy-citation').addEventListener('click',async()=>{
     const text=document.getElementById('bibtex').textContent;
     let copied=false;
@@ -342,4 +391,13 @@
   };
   if('requestIdleCallback' in window)requestIdleCallback(preloadComparisons,{timeout:1500});
   else setTimeout(preloadComparisons,200);
+  // Warm the full comparison near its section without competing with the hero.
+  const fullComparison=document.querySelector('[data-zoom="assets/qualitative.webp"]');
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){preloadZoom(fullComparison);observer.disconnect();}
+    },{rootMargin:'800px 0px'});
+    observer.observe(document.getElementById('qualitative'));
+  } else if('requestIdleCallback' in window)requestIdleCallback(()=>preloadZoom(fullComparison));
+  else setTimeout(()=>preloadZoom(fullComparison),1500);
 })();
